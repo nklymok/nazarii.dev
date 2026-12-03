@@ -65,7 +65,7 @@
   <header>
     <div class="brand">Соловей</div>
     <h1>Політика приватності</h1>
-    <p class="meta">Чинна від 2 грудня 2026 року</p>
+    <p class="meta">Чинна від 3 грудня 2026 року</p>
     <nav><a href="#en">English version ↓</a></nav>
   </header>
 
@@ -114,7 +114,7 @@
   <p>Ваших прогулянок, місць, нотаток, звуку й фото зграя не бачить. Коли у спільній колекції з’являється новий вид, учасники отримують сповіщення з вашим ім’ям і назвою птаха; такі новини сервер зберігає 30 днів. Вийти зі зграї можна будь-коли в налаштуваннях.</p>
 
   <h2>Сповіщення</h2>
-  <p>На iPhone, поки ви в зграї й сповіщення ввімкнено, застосунок передає серверу токен сповіщень пристрою, і сервер надсилає сповіщення через службу Apple Push Notification. На Android застосунок сам час від часу запитує в сервера новини зграї й показує їх на телефоні; служби сповіщень Google не використовуються. Сповіщення можна вимкнути в налаштуваннях застосунку чи телефона.</p>
+  <p>На iPhone, поки ви в зграї й сповіщення ввімкнено, застосунок передає серверу токен сповіщень пристрою, і сервер надсилає сповіщення через службу Apple Push Notification. На Android, поки ви в зграї й сповіщення ввімкнено, застосунок отримує токен від Firebase Cloud Messaging (служби сповіщень Google) і передає його серверу. Коли в зграї з’являється новий птах, сервер через цю службу лише «будить» телефон: у сигналі немає ні імен, ні птахів. Далі застосунок сам забирає новини з нашого сервера й показує їх на телефоні, а ще час від часу перевіряє новини сам, якщо сигнал загубився. Токен і сигнал Google обробляє згідно зі своїми <a href="https://policies.google.com/privacy">правилами</a>. Сповіщення можна вимкнути в налаштуваннях застосунку чи телефона.</p>
 
   <h2>Де зберігаються ваші дані</h2>
   <p>Без облікового запису все зберігається тільки на вашому пристрої. Прогулянки можуть потрапити до резервної копії пристрою (iCloud, Google чи комп’ютер), якщо її ввімкнено в налаштуваннях телефона; вхід в обліковий запис у таку копію не потрапляє.</p>
@@ -153,7 +153,7 @@
   <header>
     <div class="brand">Solovéy</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 2 December 2026</p>
+    <p class="meta">Effective 3 December 2026</p>
     <nav><a href="#uk">Українська версія ↑</a></nav>
   </header>
 
@@ -202,7 +202,7 @@
   <p>Your flock does not see your walks, places, notes, audio or photos. When a new species appears in the shared collection, members get a notification with your name and the bird; the server keeps this news for 30 days. You can leave a flock at any time in Settings.</p>
 
   <h2>Notifications</h2>
-  <p>On iPhone, while you are in a flock with notifications on, the app gives the server your device’s notification token, and the server sends notifications through Apple Push Notification service. On Android the app itself checks the server for flock news from time to time and shows it on the phone; Google’s push service is not used. You can turn notifications off in the app or in the phone’s settings.</p>
+  <p>On iPhone, while you are in a flock with notifications on, the app gives the server your device’s notification token, and the server sends notifications through Apple Push Notification service. On Android, while you are in a flock with notifications on, the app gets a token from Firebase Cloud Messaging (Google’s push service) and gives it to the server. When the flock has a new bird, the server uses that service only to wake the phone: the signal carries no names and no birds. The app then fetches the news from our server and shows it on the phone, and also checks for news from time to time on its own in case a signal was lost. Google handles the token and the signal under its own <a href="https://policies.google.com/privacy">policy</a>. You can turn notifications off in the app or in the phone’s settings.</p>
 
   <h2>Where your data lives</h2>
   <p>Without an account everything stays on your device. Walks may be included in your device backup (iCloud, Google or a computer) if backups are on in your phone’s settings; your sign-in is never part of such a backup.</p>
