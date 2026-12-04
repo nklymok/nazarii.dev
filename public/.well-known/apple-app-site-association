@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BRZA289JD4.dev.nazarii.solovey"],
+        "components": [
+          { "/": "/solovey/join*", "comment": "Flock invite links: /solovey/join?c=CODE" }
+        ]
+      }
+    ]
+  }
+}

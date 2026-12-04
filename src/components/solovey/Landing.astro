@@ -1,0 +1,794 @@
+---
+// The landing page. Two ideas carry it (the full reasoning is in the app repo's notes):
+// the first screen does what the app does (a real recording, its spectrogram, the bird named),
+// and the page is one spring morning, from the nightingale in the dark to a card worth sending.
+import T from "./T.astro";
+import Stores from "./Stores.astro";
+import { contact } from "../../solovey";
+
+// One May morning, by the clock. Names are the app's own (shared/catalog in the app repo).
+// Photos are the app's bundled ones (shared/bird-photos): `pos` is the crop inside the circle.
+const morning = [
+  { time: "04:12", file: "luscinia-luscinia", pos: "42% 30%", uk: "Соловейко східний", en: "Thrush nightingale", sci: "Luscinia luscinia", noteUk: "ще затемна", noteEn: "still dark" },
+  { time: "04:40", file: "turdus-merula", pos: "45% 50%", uk: "Дрізд чорний", en: "Blackbird", sci: "Turdus merula", noteUk: "до сходу сонця", noteEn: "before sunrise" },
+  { time: "05:20", file: "cuculus-canorus", pos: "62% 35%", uk: "Зозуля", en: "Cuckoo", sci: "Cuculus canorus", noteUk: "здалеку", noteEn: "from far off" },
+  { time: "06:05", file: "carduelis-carduelis", pos: "45% 55%", uk: "Щиглик", en: "Goldfinch", sci: "Carduelis carduelis" },
+  { time: "07:46", file: "oriolus-oriolus", pos: "55% 60%", uk: "Вивільга", en: "Golden oriole", sci: "Oriolus oriolus", noteUk: "високо в кронах", noteEn: "high in the canopy" },
+  { time: "08:10", file: "upupa-epops", pos: "50% 30%", uk: "Одуд", en: "Hoopoe", sci: "Upupa epops", fresh: true },
+];
+
+// Photo credits: CC BY needs the author named. The blackcap photo is CC0.
+const credits = [
+  { uk: "соловейко", en: "nightingale", by: "אריאל שמיר" },
+  { uk: "дрізд", en: "blackbird", by: "Alexis Tinker-Tsavalas" },
+  { uk: "зозуля", en: "cuckoo", by: "Ramnarayan K" },
+  { uk: "щиглик", en: "goldfinch", by: "Sylvain Montagner" },
+  { uk: "вивільга", en: "oriole", by: "Donald Davesne" },
+  { uk: "одуд", en: "hoopoe", by: "Diego González Dopico" },
+  { uk: "рибалочка", en: "kingfisher", by: "Alexis Lours" },
+  { uk: "сиворакша", en: "roller", by: "Mourad Harzallah" },
+];
+---
+
+<section class="wrap hero">
+  <h1 class="hero-title"><T uk="Хто це співає?" en="Who’s singing?" /></h1>
+
+  <div class="listen" data-listen>
+    <span class="ring hero-bird"><img src="/solovey/birds/sylvia-atricapilla.webp" alt="" width="500" height="333" /></span>
+    <div class="panel">
+      <p class="status">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text"><T uk="Соловей слухає" en="Solovéy is listening" /></span>
+        <span class="timer" data-timer aria-hidden="true">00:11</span>
+      </p>
+      <div class="spec" aria-hidden="true">
+        <img src="/solovey/listen/blackcap-spec.webp" alt="" width="1280" height="240" />
+        <span class="playhead"></span>
+      </div>
+      <div class="answer">
+        <p class="answer-name"><T uk="Кропив’янка чорноголова" en="Blackcap" /></p>
+        <p class="answer-meta"><i>Sylvia atricapilla</i> <span class="tag"><T uk="Новий вид" en="New species" /></span></p>
+      </div>
+      <button type="button" class="play" data-play hidden>
+        <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"></path></svg>
+        <svg class="ic-stop" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></svg>
+        <span class="play-idle"><T uk="Послухати цей спів" en="Hear this song" /></span>
+        <span class="play-on"><T uk="Зупинити" en="Stop" /></span>
+        <span class="play-len" aria-hidden="true"><T uk="11 с" en="11 s" /></span>
+      </button>
+      <audio preload="none" src="/solovey/listen/blackcap.m4a"></audio>
+    </div>
+  </div>
+  <script is:inline>
+    // The demo. Without this script the panel is simply shown finished.
+    (() => {
+      const el = document.querySelector("[data-listen]");
+      const audio = el.querySelector("audio");
+      const btn = el.querySelector("[data-play]");
+      const timer = el.querySelector("[data-timer]");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const LEN = 10.8, NAMED_AT = 0.3;
+      let raf = 0;
+      const clock = (s) => "00:" + String(Math.floor(s)).padStart(2, "0");
+      const show = (p) => {
+        el.style.setProperty("--p", p);
+        el.classList.toggle("is-named", p >= NAMED_AT);
+      };
+      const rest = () => {
+        cancelAnimationFrame(raf);
+        el.classList.remove("is-running", "is-playing");
+        timer.textContent = clock(LEN + 0.5);
+      };
+      // On arrival the spectrogram draws itself once, silently, and the bird is named.
+      if (!calm) {
+        el.classList.add("is-running");
+        show(0);
+        const t0 = performance.now(), dur = 2600;
+        const step = (t) => {
+          const p = Math.min(1, (t - t0) / dur);
+          show(p);
+          timer.textContent = clock(p * LEN);
+          if (p < 1) raf = requestAnimationFrame(step);
+          else rest();
+        };
+        raf = requestAnimationFrame(step);
+      }
+      if (!audio.canPlayType || !audio.canPlayType("audio/mp4")) return;
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        if (el.classList.contains("is-playing")) {
+          audio.pause();
+          audio.currentTime = 0;
+          show(1);
+          rest();
+          return;
+        }
+        cancelAnimationFrame(raf);
+        audio.currentTime = 0;
+        audio.play().then(() => {
+          el.classList.add("is-playing");
+          if (calm) return;
+          el.classList.add("is-running");
+          const step = () => {
+            const p = Math.min(1, audio.currentTime / (audio.duration || LEN));
+            show(p);
+            timer.textContent = clock(audio.currentTime);
+            if (el.classList.contains("is-playing")) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }, () => {});
+      });
+      audio.addEventListener("ended", () => { show(1); rest(); });
+    })();
+  </script>
+
+  <p class="hero-sub">
+    <T uk="Телефон чує спів і називає птаха. Без інтернету." en="Your phone hears the song and names the bird. No internet needed." />
+  </p>
+  <div class="hero-stores"><Stores /></div>
+</section>
+
+<section class="wrap morning">
+  <h2><T uk="Один травневий ранок" en="One morning in May" /></h2>
+  <p class="lede">
+    <T uk="Ти йдеш, а телефон слухає й записує, кого чути." en="You walk. The phone listens and notes down who it hears." />
+  </p>
+  <ol class="dawn">
+    {
+      morning.map((b) => (
+        <li class:list={{ fresh: b.fresh }}>
+          <time>{b.time}</time>
+          <span class="ring"><img src={`/solovey/birds/${b.file}.webp`} alt="" loading="lazy" decoding="async" style={`object-position:${b.pos}`} /></span>
+          <div class="who">
+            <p class="who-name"><T uk={b.uk} en={b.en} /></p>
+            <p class="who-meta">
+              {b.fresh ? <span class="tag"><T uk="Новий вид № 44" en="New species No. 44" /></span> : <i>{b.sci}</i>}
+              {b.noteUk && <span class="note"><T uk={b.noteUk} en={b.noteEn!} /></span>}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section class="wrap keep">
+  <div class="keep-card">
+    <img class="l-uk" lang="uk" src="/solovey/app/card.uk.webp" alt="Картка: одуд, вид № 44 у моїй колекції. Почуто 23 травня 2026, Винниківський ліс, Львів." width="800" height="1000" loading="lazy" decoding="async" />
+    <img class="l-en" lang="en" src="/solovey/app/card.en.webp" alt="A card: hoopoe, species № 44 in my collection. Heard on 23 May 2026." width="800" height="1000" loading="lazy" decoding="async" />
+  </div>
+  <div class="keep-text">
+    <h2><T uk="Знахідка стає карткою" en="A find becomes a card" /></h2>
+    <p class="lede">
+      <T
+        uk="Кожен новий вид лишається в колекції з датою першої зустрічі. А картку хочеться показати близьким."
+        en="Every new species stays in your collection with the day you first met it. The card is for showing someone close."
+      />
+    </p>
+    <p class="aside"><T uk="Можливо, саме така картка привела тебе сюди." en="Maybe a card like this is what brought you here." /></p>
+  </div>
+</section>
+
+<section class="wrap flock">
+  <div class="flock-text">
+    <h2><T uk="Птахів краще збирати разом" en="Collecting birds is better together" /></h2>
+    <p class="lede">
+      <T
+        uk="Спільна колекція з близькими та друзями. Видно знахідки кожного й птахів, яких тобі ще бракує."
+        en="One shared collection with family or friends. You see who found what, and which birds you’re still missing."
+      />
+    </p>
+  </div>
+  <div class="phone">
+    <img class="l-uk" lang="uk" src="/solovey/app/together.uk.webp" alt="Екран «Наша»: 56 видів у спільній колекції трьох людей." width="720" height="1090" loading="lazy" decoding="async" />
+    <img class="l-en" lang="en" src="/solovey/app/together.en.webp" alt="The Ours screen: 56 species in a collection shared by three people." width="720" height="1090" loading="lazy" decoding="async" />
+  </div>
+</section>
+
+<section class="wrap facts">
+  <ul>
+    <li>
+      <h3><T uk="Без інтернету" en="Works offline" /></h3>
+      <p><T uk="Птаха впізнає сам телефон, навіть у лісі без зв’язку." en="The phone itself names the bird, even deep in a forest with no signal." /></p>
+    </li>
+    <li>
+      <h3><T uk="Звук лишається в телефоні" en="Sound stays on your phone" /></h3>
+      <p><T uk="Записи прогулянок нікуди не надсилаються." en="Recordings of your walks are not sent anywhere." /></p>
+    </li>
+    <li>
+      <h3><T uk="Без реклами й без акаунта" en="No ads, no account" /></h3>
+      <p><T uk="Вхід потрібен лише для спільної колекції та резервної копії." en="Signing in is only for the shared collection and a backup." /></p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap out">
+  <div class="out-bird" aria-hidden="true"></div>
+  <h2>
+    <T uk="Вийди на світанку." en="Step outside at dawn." />
+    <span class="out-soft"><T uk="Решту почує телефон." en="Your phone will hear the rest." /></span>
+  </h2>
+  <p class="lede">
+    <T uk="Найбільше співу — з середини квітня до середини червня." en="The singing is at its fullest from mid-April to mid-June." />
+  </p>
+  <Stores />
+</section>
+
+<footer class="wrap"><div class="foot">
+  <p class="foot-links">
+    <a href="/solovey/privacy/"><T uk="Політика приватності" en="Privacy policy" /></a>
+    <a href={`mailto:${contact}`}>{contact}</a>
+  </p>
+  <p class="foot-credit">
+    <T
+      html
+      uk={`Фото птахів: учасники <a href="https://www.inaturalist.org/">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY</a>, обрізано: ${credits.map((c) => `${c.uk} — <span lang="und">${c.by}</span>`).join(", ")}; кропив’янка — CC0. Запис співу: Igor Balashov, <a href="https://www.inaturalist.org/observations/391416123">iNaturalist</a>, CC BY, скорочено.`}
+      en={`Bird photos: <a href="https://www.inaturalist.org/">iNaturalist</a> contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>, cropped: ${credits.map((c) => `${c.en}, <span lang="und">${c.by}</span>`).join("; ")}; the blackcap is CC0. Song recording: Igor Balashov, <a href="https://www.inaturalist.org/observations/391416123">iNaturalist</a>, CC BY, shortened.`}
+    />
+  </p>
+</div></footer>
+
+<style>
+  section {
+    position: relative;
+  }
+  .lede {
+    margin: 14px 0 0;
+    max-width: 30em;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+
+  /* ── First screen ─────────────────────────────────────────── */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 18px;
+    padding-bottom: 64px;
+  }
+  .hero-title {
+    max-width: 3.6em;
+    font-size: clamp(60px, 17.5vw, 76px);
+    line-height: 0.98;
+  }
+  .listen {
+    --p: 1;
+    position: relative;
+    margin-top: 22px;
+  }
+  .hero-bird {
+    position: absolute;
+    z-index: 2;
+    right: 2px;
+    top: -104px;
+    width: clamp(118px, 34vw, 140px);
+    aspect-ratio: 1;
+    transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .hero-bird img {
+    object-position: 62% 40%;
+  }
+  .panel {
+    padding: 16px 16px 16px;
+    border-radius: 26px;
+    border: 1px solid rgba(201, 209, 154, 0.22);
+    background: linear-gradient(180deg, rgba(14, 21, 15, 0.92), rgba(7, 12, 9, 0.92));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding-right: 120px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a4433a;
+    flex: none;
+  }
+  .listen.is-running .dot {
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .timer {
+    display: none;
+  }
+  .spec {
+    position: relative;
+    margin-top: 12px;
+    height: 104px;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 242, 233, 0.08);
+    background: #070c09;
+    overflow: hidden;
+  }
+  .spec img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+  .listen.is-running .spec img {
+    clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0);
+  }
+  .playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--p) * 100%);
+    width: 1.5px;
+    background: var(--gold);
+    box-shadow: 0 0 12px 2px rgba(240, 213, 122, 0.5);
+    opacity: 0;
+  }
+  .listen.is-running .playhead {
+    opacity: 1;
+  }
+  .answer {
+    margin-top: 14px;
+    transition: opacity 0.45s, transform 0.45s;
+  }
+  .answer p {
+    margin: 0;
+  }
+  .answer-name {
+    font-family: var(--f-display);
+    font-size: clamp(27px, 7.6vw, 34px);
+    line-height: 1.1;
+  }
+  .answer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 6px !important;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .listen.is-running:not(.is-named) .answer {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .listen.is-running:not(.is-named) .hero-bird {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  .play {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(240, 213, 122, 0.5);
+    background: rgba(240, 213, 122, 0.1);
+    color: var(--gold);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .play[hidden] {
+    display: none;
+  }
+  .play:hover {
+    background: rgba(240, 213, 122, 0.18);
+  }
+  .play-len {
+    margin-left: auto;
+    font-weight: 400;
+    color: rgba(240, 213, 122, 0.7);
+  }
+  .ic-stop,
+  .play-on,
+  .listen.is-playing .ic-play,
+  .listen.is-playing .play-idle,
+  .listen.is-playing .play-len {
+    display: none;
+  }
+  .listen.is-playing .ic-stop,
+  .listen.is-playing .play-on {
+    display: inline;
+  }
+  .hero-sub {
+    margin: 22px 0 0;
+    max-width: 22em;
+    font-size: clamp(19px, 5.1vw, 23px);
+    line-height: 1.35;
+    color: var(--soft);
+  }
+  .hero-stores {
+    margin-top: 22px;
+  }
+  :global(html[data-invite]) .hero-stores {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(420px, 500px);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 64px;
+      padding-top: 56px;
+      padding-bottom: 120px;
+    }
+    .hero-title {
+      grid-column: 1;
+      max-width: none;
+      font-size: clamp(96px, 9.6vw, 148px);
+    }
+    .listen {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: center;
+      margin-top: 70px;
+    }
+    .hero-bird {
+      top: -124px;
+      right: -36px;
+      width: 196px;
+    }
+    .panel {
+      padding: 26px;
+    }
+    .status {
+      padding-right: 170px;
+      font-size: 13px;
+    }
+    .spec {
+      height: 150px;
+      margin-top: 30px;
+    }
+    .answer-name {
+      font-size: 40px;
+    }
+    .hero-sub {
+      grid-column: 1;
+      margin-top: 28px;
+      font-size: 26px;
+    }
+    .hero-stores {
+      grid-column: 1;
+      margin-top: 32px;
+    }
+  }
+
+  /* ── The morning ──────────────────────────────────────────── */
+  .morning {
+    padding-bottom: 72px;
+  }
+  .dawn {
+    position: relative;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The line the hours hang on: dim in the dark, gold by the time the hoopoe calls. */
+  .dawn::before {
+    content: "";
+    position: absolute;
+    left: 91px;
+    top: 30px;
+    bottom: 30px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(201, 209, 154, 0.12), rgba(240, 213, 122, 0.75));
+  }
+  .dawn li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 46px 62px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    padding: 9px 0;
+  }
+  .dawn time {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .dawn .ring {
+    width: 62px;
+    height: 62px;
+    padding: 2px;
+    box-shadow: 0 0 0 1.5px rgba(201, 209, 154, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  .dawn .fresh .ring {
+    box-shadow: 0 0 0 2px var(--gold), 0 0 34px rgba(240, 213, 122, 0.35);
+  }
+  .dawn .fresh time {
+    color: var(--gold);
+  }
+  .who p {
+    margin: 0;
+  }
+  .who-name {
+    font-family: var(--f-display);
+    font-size: 25px;
+    line-height: 1.15;
+  }
+  .who-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-top: 2px !important;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .note {
+    color: var(--soft);
+  }
+  .fresh .who-meta {
+    margin-top: 5px !important;
+  }
+  @media (min-width: 900px) {
+    .morning {
+      padding-bottom: 130px;
+    }
+    .dawn {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 56px;
+    }
+    .dawn::before {
+      left: 0;
+      right: 0;
+      top: 96px;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 209, 154, 0.12), rgba(240, 213, 122, 0.75));
+    }
+    .dawn li {
+      display: block;
+      padding: 0;
+    }
+    .dawn time {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .dawn .ring {
+      width: 124px;
+      height: 124px;
+      padding: 3px;
+    }
+    .who {
+      margin-top: 16px;
+    }
+    .who-name {
+      font-size: 27px;
+    }
+    .who-meta {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  /* ── The card ─────────────────────────────────────────────── */
+  .keep {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 8px;
+    padding-bottom: 80px;
+  }
+  .keep-card {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px);
+    padding: 6px 10px 0;
+  }
+  .keep-card::before {
+    content: "";
+    position: absolute;
+    inset: -8% -30%;
+    background: radial-gradient(closest-side, rgba(90, 71, 24, 0.85), rgba(90, 71, 24, 0));
+  }
+  .keep-card img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 7%/5.6%;
+    transform: rotate(-2.5deg);
+    box-shadow:
+      0 0 0 1px rgba(245, 242, 233, 0.14),
+      0 30px 70px rgba(0, 0, 0, 0.6);
+  }
+  .aside {
+    margin: 18px 0 0;
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--gold);
+  }
+  @media (min-width: 900px) {
+    .keep {
+      grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+      align-items: center;
+      gap: 96px;
+      padding-bottom: 140px;
+    }
+    .keep-card {
+      width: 100%;
+    }
+  }
+
+  /* ── Together ─────────────────────────────────────────────── */
+  .flock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-bottom: 56px;
+  }
+  .phone {
+    justify-self: center;
+    width: min(100%, 360px);
+    padding: 8px 8px 0;
+    border-radius: 40px 40px 0 0;
+    border: 1px solid rgba(201, 209, 154, 0.3);
+    border-bottom: 0;
+    background: var(--frame);
+    -webkit-mask: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask: linear-gradient(180deg, #000 72%, transparent 100%);
+  }
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 32px 32px 0 0;
+  }
+  @media (min-width: 900px) {
+    .flock {
+      grid-template-columns: minmax(0, 1fr) 380px;
+      align-items: center;
+      gap: 96px;
+      padding-bottom: 100px;
+    }
+    .phone {
+      width: 100%;
+    }
+  }
+
+  /* ── Three promises ───────────────────────────────────────── */
+  .facts {
+    padding-bottom: 72px;
+  }
+  .facts ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .facts li {
+    padding: 18px 0 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts h3 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.15;
+  }
+  .facts p {
+    margin: 6px 0 0;
+    max-width: 26em;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .facts {
+      padding-bottom: 130px;
+    }
+    .facts ul {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      border-top: 0;
+    }
+    .facts li {
+      padding: 22px 0 0;
+      border-bottom: 0;
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* ── Sunrise ──────────────────────────────────────────────── */
+  .out {
+    padding-top: 8px;
+    padding-bottom: 72px;
+  }
+  .out-bird {
+    width: 112px;
+    aspect-ratio: 868 / 993;
+    margin-bottom: 18px;
+    background: var(--gold);
+    -webkit-mask: url("/solovey/bird-line.webp") center / contain no-repeat;
+    mask: url("/solovey/bird-line.webp") center / contain no-repeat;
+    opacity: 0.9;
+  }
+  .out h2 {
+    font-size: clamp(46px, 12.5vw, 96px);
+    text-wrap: initial;
+  }
+  .out-soft {
+    display: block;
+    text-wrap: balance;
+    color: var(--gold);
+  }
+  .out .lede {
+    margin-bottom: 28px;
+    color: var(--text);
+    opacity: 0.86;
+  }
+  @media (min-width: 900px) {
+    .out {
+      padding-bottom: 120px;
+    }
+    .out h2 {
+      max-width: 780px;
+      font-size: 80px;
+    }
+    .out-bird {
+      position: absolute;
+      right: 32px;
+      top: -40px;
+      width: 270px;
+      margin: 0;
+    }
+  }
+
+  .foot {
+    padding-top: 22px;
+    padding-bottom: 40px;
+    border-top: 1px solid rgba(245, 242, 233, 0.2);
+    font-size: 14px;
+    color: rgba(245, 242, 233, 0.72);
+  }
+  .foot p {
+    margin: 0 0 10px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    font-size: 15px;
+  }
+  .foot-credit {
+    max-width: 60em;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .foot :global(a) {
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bird,
+    .answer {
+      transition: none;
+    }
+  }
+</style>

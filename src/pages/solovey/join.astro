@@ -1,0 +1,25 @@
+---
+// /solovey/join/?c=CODE: where an invite link lands when the app isn't installed.
+// With the app installed, Android App Links and iOS Universal Links open the app instead
+// (public/.well-known/). Without a code, it is just the landing page.
+import Solovey from "../../layouts/Solovey.astro";
+import Invite from "../../components/solovey/Invite.astro";
+import Landing from "../../components/solovey/Landing.astro";
+---
+
+<Solovey
+  path="/solovey/join/"
+  join
+  noindex
+  title={{ uk: "Запрошення до зграї · Соловей", en: "An invitation to a flock · Solovéy" }}
+  plainTitle={{ uk: "Соловей — птахи за співом", en: "Solovéy — birds by their song" }}
+  description={{
+    uk: "Збираймо птахів разом. Соловей упізнає птахів за співом, без інтернету.",
+    en: "Let's collect birds together. Solovéy recognises birds by their song, offline.",
+  }}
+>
+  <main>
+    <Invite />
+    <Landing />
+  </main>
+</Solovey>

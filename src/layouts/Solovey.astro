@@ -1,0 +1,268 @@
+---
+// Pages of the Solovéy app (/solovey/ and /solovey/join/). They wear the app's look,
+// not the personal site's: dark green, Cormorant Garamond, the line-drawn bird.
+// Colours come from the app's theme via docs/play/screenshots/src/style.css in the app repo.
+interface Props {
+  title: { uk: string; en: string };
+  description: { uk: string; en: string };
+  path: string;
+  noindex?: boolean;
+  join?: boolean;
+  /** The join page's tab title when the address carries no code (it is then just the landing page). */
+  plainTitle?: { uk: string; en: string };
+}
+const { title, description, path, noindex = false, join = false, plainTitle } = Astro.props;
+const site = "https://nazarii.dev";
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title.uk}</title>
+    <meta name="description" content={description.uk} />
+    <link rel="canonical" href={`${site}${path}`} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <!-- Link previews (Telegram, Viber, Instagram DMs) read these without running scripts, so they are Ukrainian. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Соловей" />
+    <meta property="og:url" content={`${site}${path}`} />
+    <meta property="og:title" content={title.uk} />
+    <meta property="og:description" content={description.uk} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content={`${site}/solovey/feature-uk.png`} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Соловей. Упізнає птахів за співом." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${site}/solovey/feature-uk.png`} />
+
+    <link rel="icon" href="/solovey/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/solovey/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a100c" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preload" href="/solovey/fonts/CormorantGaramond-Medium.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline define:vars={{ titles: title, plainTitles: plainTitle, join }}>
+      // Ukrainian first. English when the browser lists no Ukrainian, unless the visitor chose.
+      // The choice is shared with the rest of nazarii.dev ("nazarii.lang").
+      (() => {
+        let pref = null;
+        try { pref = localStorage.getItem("nazarii.lang"); } catch (e) {}
+        const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        const lang = pref === "uk" || pref === "en" ? pref : langs.some((l) => (l || "").toLowerCase().startsWith("uk")) ? "uk" : "en";
+        const root = document.documentElement;
+        root.lang = lang;
+        root.dataset.lang = lang;
+        // The join page decides before first paint whether it shows an invite, so nothing jumps.
+        // Codes are typed by people: case, spaces and dashes don't matter (as on the server).
+        if (join) {
+          const raw = new URLSearchParams(location.search).get("c") || "";
+          const code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (/^[A-Z0-9]{4,12}$/.test(code)) {
+            window.__inviteCode = code;
+            root.dataset.invite = "";
+          }
+        }
+        window.__titles = join && !window.__inviteCode && plainTitles ? plainTitles : titles;
+        document.title = window.__titles[lang];
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="wrap topbar">
+      <a class="brand" href="/solovey/" aria-label="Соловей">
+        <img src="/solovey/icon-192.png" alt="" width="30" height="30" />
+        <span class="l-uk" lang="uk">Соловей</span><span class="l-en" lang="en">Solovéy</span>
+      </a>
+      <button type="button" class="switch-lang" data-switch-lang>
+        <span lang="en" class="l-uk">English</span>
+        <span lang="uk" class="l-en">Українська</span>
+      </button>
+    </div>
+    <slot />
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector("[data-switch-lang]");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const next = document.documentElement.dataset.lang === "en" ? "uk" : "en";
+          try { localStorage.setItem("nazarii.lang", next); } catch (e) {}
+          document.documentElement.lang = next;
+          document.documentElement.dataset.lang = next;
+          if (window.__titles) document.title = window.__titles[next];
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* Cormorant Garamond, SIL Open Font License 1.1 (see /solovey/fonts/OFL.txt). Subset: Latin and Ukrainian. */
+  @font-face {
+    font-family: "Cormorant";
+    font-weight: 500;
+    font-display: swap;
+    src: url("/solovey/fonts/CormorantGaramond-Medium.woff2") format("woff2");
+  }
+
+  :root {
+    --night: #05090b;
+    --bg-top: #0a100c;
+    --bg-bottom: #050d09;
+    --glow: #5c7a34;
+    --text: #f5f2e9;
+    --muted: rgba(245, 242, 233, 0.64);
+    --rule: rgba(245, 242, 233, 0.12);
+    --soft: #c9d19a;
+    --gold: #f0d57a;
+    --warm: #5a4718;
+    --frame: #161d15;
+    --f-display: "Cormorant", Georgia, "Times New Roman", serif;
+    --f-text: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+
+  html[data-lang="en"] .l-uk,
+  html:not([data-lang="en"]) .l-en {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--night);
+  }
+  /* The page is a dawn: night at the top, the app's green through the middle, gold at the end. */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 760px 620px at 86% 300px, rgba(92, 122, 52, 0.5) 0%, rgba(92, 122, 52, 0.16) 45%, rgba(92, 122, 52, 0) 72%),
+      radial-gradient(ellipse 120% 620px at 50% 100%, rgba(240, 213, 122, 0.3) 0%, rgba(240, 213, 122, 0.08) 50%, rgba(240, 213, 122, 0) 75%),
+      linear-gradient(180deg, var(--night) 0, var(--bg-top) 18%, #0b140d 52%, #121c0f 72%, #2a2a10 90%, #4a3c16 100%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: var(--f-text);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    font-feature-settings: "lnum";
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(40px, 10.5vw, 64px);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* A bird photo in the app's ringed circle: dark gap, gold ring. */
+  .ring {
+    display: block;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--bg-top);
+    box-shadow: 0 0 0 2px var(--gold), 0 14px 40px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    flex: none;
+  }
+  .ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(240, 213, 122, 0.55);
+    background: rgba(240, 213, 122, 0.12);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .tag::before {
+    content: "✦";
+    font-size: 11px;
+  }
+  a {
+    color: var(--soft);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--f-display);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand img {
+    border-radius: 8px;
+  }
+  .switch-lang {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 8px 2px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.25em;
+  }
+  .switch-lang:hover {
+    color: var(--text);
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding: 0 32px;
+    }
+  }
+</style>
