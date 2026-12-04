@@ -1,0 +1,24 @@
+---
+// One phrase in both languages. The layout's head script picks which one shows,
+// so the page stays static and works without a separate /en/ copy.
+interface Props {
+  uk: string;
+  en: string;
+  html?: boolean;
+}
+const { uk, en, html = false } = Astro.props;
+---
+
+{
+  html ? (
+    <>
+      <span lang="uk" class="l-uk" set:html={uk} />
+      <span lang="en" class="l-en" set:html={en} />
+    </>
+  ) : (
+    <>
+      <span lang="uk" class="l-uk">{uk}</span>
+      <span lang="en" class="l-en">{en}</span>
+    </>
+  )
+}

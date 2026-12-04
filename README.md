@@ -27,6 +27,14 @@ After the domain is restored, also redo these at Porkbun:
 
 `public/solovey/privacy/index.html` is the privacy policy of the Solovéy app, served at `https://nazarii.dev/solovey/privacy/`. App Store Connect links to that address, so the path must not change. The page is a copy of `docs/privacy/index.html` in the `solovey-app` repo: edit it there and copy it over.
 
+## Solovéy landing and invite pages
+
+- `/solovey/` is the app's landing page and `/solovey/join/?c=CODE` the flock invite page (both in `src/pages/solovey/`, parts in `src/components/solovey/`, look in `src/layouts/Solovey.astro`). Ukrainian and English are both in the HTML; a head script shows one.
+- Store links live in `src/solovey.ts` only. Switch the iPhone link to the App Store there when it goes public.
+- `public/.well-known/assetlinks.json` (Android App Links) and `public/.well-known/apple-app-site-association` (iOS Universal Links) make invite links open the app. The deploy keeps the dot-folder because of `include-hidden-files: true` in the workflow.
+- Images in `public/solovey/` are copies from the app repo: `app/` (the share card and the shared-collection screen, from `docs/play/screenshots/src/captures/`), `birds/` (bundled photos from `shared/bird-photos/`, CC BY or CC0, none from Russia; every author is named in the footer of `Landing.astro`, so add the name when adding a photo), the line-drawn bird from `shared/images/`. `shots/` (the Play screenshots) is no longer shown on the page.
+- `public/solovey/listen/` is the first screen's demo: 11 s of a blackcap recorded in Ukraine by Igor Balashov (iNaturalist observation 391416123, CC BY, credited in the footer) and its spectrogram. The sound loads and plays only on a tap.
+
 ## Editing the text
 
 All homepage copy lives in `src/i18n.ts`, English and Ukrainian side by side. Each section is one paragraph of HTML, so links stay inline. The six 404 variants are at the bottom of the same file. One is picked at random per visit, in the visitor's language.
