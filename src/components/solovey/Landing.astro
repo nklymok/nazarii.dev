@@ -6,6 +6,12 @@ import T from "./T.astro";
 import Stores from "./Stores.astro";
 import { contact } from "../../solovey";
 
+interface Props {
+  /** The store links' tag (Stores.astro). */
+  from?: string;
+}
+const { from } = Astro.props;
+
 // One May morning, by the clock. Names are the app's own (shared/catalog in the app repo).
 // Photos are the app's bundled ones (shared/bird-photos): `pos` is the crop inside the circle.
 const morning = [
@@ -125,7 +131,7 @@ const credits = [
   <p class="hero-sub">
     <T uk="Телефон чує спів і називає птаха. Без інтернету." en="Your phone hears the song and names the bird. No internet needed." />
   </p>
-  <div class="hero-stores"><Stores /></div>
+  <div class="hero-stores"><Stores from={from} /></div>
 </section>
 
 <section class="wrap morning">
@@ -211,13 +217,20 @@ const credits = [
   <p class="lede">
     <T uk="Найбільше співу — з середини квітня до середини червня." en="The singing is at its fullest from mid-April to mid-June." />
   </p>
-  <Stores />
+  <Stores from={from} />
 </section>
 
 <footer class="wrap"><div class="foot">
   <p class="foot-links">
+    <a href="/solovey/support/"><T uk="Допомога" en="Help" /></a>
     <a href="/solovey/privacy/"><T uk="Політика приватності" en="Privacy policy" /></a>
     <a href={`mailto:${contact}`}>{contact}</a>
+  </p>
+  <p>
+    <T
+      uk="Застосунок робить одна людина, Назарій. Птахи співають самі."
+      en="The app is made by one person, Nazarii. The birds do their own singing."
+    />
   </p>
   <p class="foot-credit">
     <T

@@ -1,14 +1,21 @@
 ---
 import T from "./T.astro";
-import { stores, iphoneBeta, androidClosedTest, contact } from "../../solovey";
+import { storesFor, iphoneBeta, androidClosedTest, contact } from "../../solovey";
+
+interface Props {
+  /** Where people on this page came from, unless their link says otherwise (`?from=instagram`). */
+  from?: string;
+}
+const { from = "site" } = Astro.props;
+const stores = storesFor(from);
 ---
 
 <div class="stores">
-  <a class="store" href={stores.android} rel="noopener">
+  <a class="store" data-store="android" href={stores.android} rel="noopener">
     <span class="store-for"><T uk="Для Android" en="For Android" /></span>
     <span class="store-name">Google Play</span>
   </a>
-  <a class="store" href={stores.iphone} rel="noopener">
+  <a class="store" data-store="iphone" href={stores.iphone} rel="noopener">
     {
       iphoneBeta ? (
         <>
@@ -35,6 +42,18 @@ import { stores, iphoneBeta, androidClosedTest, contact } from "../../solovey";
     </p>
   )
 }
+
+<script>
+  import { isTag, storesFor } from "../../solovey";
+
+  const from = new URLSearchParams(location.search).get("from")?.toLowerCase() ?? null;
+  if (isTag(from)) {
+    const stores = storesFor(from);
+    document.querySelectorAll<HTMLAnchorElement>("a[data-store]").forEach((link) => {
+      link.href = link.dataset.store === "android" ? stores.android : stores.iphone;
+    });
+  }
+</script>
 
 <style>
   .stores {

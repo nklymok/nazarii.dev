@@ -65,12 +65,12 @@
   <header>
     <div class="brand">Соловей</div>
     <h1>Політика приватності</h1>
-    <p class="meta">Чинна від 3 грудня 2026 року</p>
+    <p class="meta">Чинна від 26 грудня 2026 року</p>
     <nav><a href="#en">English version ↓</a></nav>
   </header>
 
   <div class="summary">
-    <p><strong>Коротко:</strong> Соловей розпізнає птахів просто на телефоні, і без облікового запису працює повністю. Звук і фото ніколи не залишають телефон. Якщо ви ввійдете (через Apple або Google), на нашому сервері зберігається копія ваших прогулянок і колекції, а в спільній колекції («зграї») інші її учасники бачать ваше ім’я та ваші види птахів. Реклами й аналітики немає.</p>
+    <p><strong>Коротко:</strong> Соловей розпізнає птахів просто на телефоні, і без облікового запису працює повністю. Звук і фото ніколи не залишають телефон. Якщо ви ввійдете (через Apple або Google), на сервері розробника зберігається копія ваших прогулянок і колекції, а в спільній колекції («зграї») інші її учасники бачать ваше ім’я та ваші види птахів. Реклами й сторонньої аналітики немає. Кілька чисел про користування надсилаються, лише якщо ви на це погодитеся.</p>
   </div>
 
   <h2>Що застосунок не робить</h2>
@@ -90,10 +90,10 @@
 
   <h2>Місце</h2>
   <p>Якщо ви дозволили доступ до геопозиції, Соловей визначає, де ви, коли застосунок відкрито й на початку прогулянки, щоб показати назву місця й підписати нею прогулянку. Він не стежить за вашим маршрутом. Координати початку прогулянки зберігаються тільки на телефоні.</p>
-  <p>Щоб перетворити координати на назву («Стрийський парк, Львів»), застосунок звертається до служби геокодування телефона: на iPhone це служба Apple, на Android — геокодер Android (зазвичай служба Google). Цей запит обробляє Apple чи Google згідно зі своїми правилами (<a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>); ми його не отримуємо. Без доступу до геопозиції застосунок працює так само, лише без назви місця.</p>
+  <p>Щоб перетворити координати на назву («Стрийський парк, Львів»), застосунок звертається до служби геокодування телефона: на iPhone це служба Apple, на Android — геокодер Android (зазвичай служба Google). Цей запит обробляє Apple чи Google згідно зі своїми правилами (<a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>); розробник його не отримує. Без доступу до геопозиції застосунок працює так само, лише без назви місця.</p>
 
   <h2>Обліковий запис (необов’язково)</h2>
-  <p>Увійти можна через Apple або Google. Тоді наш сервер отримує від Apple чи Google ідентифікатор вашого облікового запису, адресу електронної пошти й ім’я, якщо ви ним поділилися. Пошта потрібна, щоб той самий обліковий запис знаходився, коли ви входите на іншому телефоні; ми не надсилаємо на неї листів. Із Apple можна приховати справжню адресу («Hide My Email»).</p>
+  <p>Увійти можна через Apple або Google. Тоді сервер розробника отримує від Apple чи Google ідентифікатор вашого облікового запису, адресу електронної пошти й ім’я, якщо ви ним поділилися. Пошта потрібна, щоб той самий обліковий запис знаходився, коли ви входите на іншому телефоні; листів на неї розробник не надсилає. Із Apple можна приховати справжню адресу («Hide My Email»).</p>
   <p>Ім’я, під яким вас бачить зграя, ви вказуєте самі й можете змінити.</p>
 
   <h2>Копія колекції</h2>
@@ -114,17 +114,31 @@
   <p>Ваших прогулянок, місць, нотаток, звуку й фото зграя не бачить. Коли у спільній колекції з’являється новий вид, учасники отримують сповіщення з вашим ім’ям і назвою птаха; такі новини сервер зберігає 30 днів. Вийти зі зграї можна будь-коли в налаштуваннях.</p>
 
   <h2>Сповіщення</h2>
-  <p>На iPhone, поки ви в зграї й сповіщення ввімкнено, застосунок передає серверу токен сповіщень пристрою, і сервер надсилає сповіщення через службу Apple Push Notification. На Android, поки ви в зграї й сповіщення ввімкнено, застосунок отримує токен від Firebase Cloud Messaging (служби сповіщень Google) і передає його серверу. Коли в зграї з’являється новий птах, сервер через цю службу лише «будить» телефон: у сигналі немає ні імен, ні птахів. Далі застосунок сам забирає новини з нашого сервера й показує їх на телефоні, а ще час від часу перевіряє новини сам, якщо сигнал загубився. Токен і сигнал Google обробляє згідно зі своїми <a href="https://policies.google.com/privacy">правилами</a>. Сповіщення можна вимкнути в налаштуваннях застосунку чи телефона.</p>
+  <p>На iPhone, поки ви в зграї й сповіщення ввімкнено, застосунок передає серверу токен сповіщень пристрою, і сервер надсилає сповіщення через службу Apple Push Notification. На Android, поки ви в зграї й сповіщення ввімкнено, застосунок отримує токен від Firebase Cloud Messaging (служби сповіщень Google) і передає його серверу. Коли в зграї з’являється новий птах, сервер через цю службу лише «будить» телефон: у сигналі немає ні імен, ні птахів. Далі застосунок сам забирає новини із сервера й показує їх на телефоні, а ще час від часу перевіряє новини сам, якщо сигнал загубився. Токен і сигнал Google обробляє згідно зі своїми <a href="https://policies.google.com/privacy">правилами</a>. Сповіщення можна вимкнути в налаштуваннях застосунку чи телефона.</p>
+
+  <h2>Кілька чисел про користування (лише за згодою)</h2>
+  <p>Від версії 1.1 застосунок один раз запитує, чи можна рахувати ваші прогулянки. Якщо ви погодитеся, телефон надсилає на сервер розробника один невеликий запис і оновлює його, коли щось у ньому змінюється. У записі є:</p>
+  <ul>
+    <li>скільки було прогулянок від дня згоди, скільки з них із птахом, скільки птахів знайшлося на першій і чи були прогулянки раніше;</li>
+    <li>у які тижні були прогулянки й у які відкривався застосунок (лише номери тижнів від дня згоди);</li>
+    <li>скільки карток передано в інші застосунки чи збережено;</li>
+    <li>день згоди, iPhone чи Android, версії системи й застосунку, мова застосунку, чи дозволено мікрофон і чи ви в зграї;</li>
+    <li>на Android — мітка посилання, з якого встановлено застосунок (наприклад, «instagram»); її повідомляє Google Play.</li>
+  </ul>
+  <p>Запис позначено випадковим номером, який телефон створює в момент згоди й не використовує більше ніде. У ньому немає імені, пошти, облікового запису, місць, назв птахів, нотаток, звуку, фото, моделі телефона й точного часу. Сервер не поєднує його з вашим обліковим записом. Розробник дивиться на ці числа, щоб розуміти, чи застосунок стає в пригоді та які посилання приводять людей; нікому іншому вони не передаються.</p>
+  <p>Підстава для обробки — ваша згода. Якщо ви відповісте «ні», не надсилається нічого. Передумати можна будь-коли: перемикач «Рахувати прогулянки» в налаштуваннях. Коли ви його вимикаєте, запис на сервері видаляється (без інтернету — коли ви наступного разу відкриєте застосунок із мережею).</p>
+  <p>Якщо просто видалити застосунок, запис лишиться на сервері, доки не мине 25 місяців від останнього оновлення: без номера з вашого телефона не можна дізнатися, котрий запис ваш. Щоб він зник одразу, спершу вимкніть перемикач.</p>
 
   <h2>Де зберігаються ваші дані</h2>
-  <p>Без облікового запису все зберігається тільки на вашому пристрої. Прогулянки можуть потрапити до резервної копії пристрою (iCloud, Google чи комп’ютер), якщо її ввімкнено в налаштуваннях телефона; вхід в обліковий запис у таку копію не потрапляє.</p>
-  <p>Сервер у нас власний, розміщений у DigitalOcean у Європейському Союзі. Застосунок з’єднується з ним тільки через зашифроване з’єднання (HTTPS). Сервер веде короткі технічні журнали (який запит, коли й чи вдався, без IP-адрес), щоб помічати збої.</p>
+  <p>Без облікового запису все, крім чисел про користування (якщо ви на них погодилися), зберігається тільки на вашому пристрої. Прогулянки можуть потрапити до резервної копії пристрою (iCloud, Google чи комп’ютер), якщо її ввімкнено в налаштуваннях телефона; вхід в обліковий запис у таку копію не потрапляє.</p>
+  <p>Сервером керує розробник; розміщено його в DigitalOcean у Європейському Союзі. Застосунок з’єднується з ним тільки через зашифроване з’єднання (HTTPS). Сервер веде короткі технічні журнали (який запит, коли й чи вдався, без IP-адрес), щоб помічати збої.</p>
 
   <h2>Як видалити дані</h2>
   <ul>
     <li><strong>Видалити акаунт</strong> у налаштуваннях: сервер назавжди видаляє ваш обліковий запис, копію прогулянок і колекції, а ви виходите зі зграї. Вхід через Apple також відкликається. Колекція на телефоні лишається.</li>
     <li><strong>Вийти з акаунта</strong>: дані на сервері лишаються, доки ви не ввійдете знову чи не видалите акаунт; телефон зберігає свою колекцію.</li>
     <li>Без облікового запису: видаліть прогулянку в застосунку або сам застосунок.</li>
+    <li><strong>Числа про користування</strong>: вимкніть «Рахувати прогулянки» в налаштуваннях, і запис на сервері буде видалено.</li>
   </ul>
   <p>Ви також можете написати на <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a>, щоб отримати копію своїх даних, виправити чи видалити їх.</p>
 
@@ -135,7 +149,7 @@
   <p>Якщо ви встановили Соловей через TestFlight, App Store чи Google Play, Apple чи Google можуть надсилати розробникові звіти про збої, якщо ви це дозволили в налаштуваннях телефона, і відгуки, які ви вирішите залишити. Це робить магазин, а не сам застосунок; докладніше — у політиках приватності <a href="https://www.apple.com/legal/privacy/">Apple</a> і <a href="https://policies.google.com/privacy">Google</a>.</p>
 
   <h2>Діти</h2>
-  <p>Соловей працює повністю без облікового запису. Облікові записи не призначені для дітей молодше 13 років; якщо дитина створила обліковий запис, напишіть нам, і ми його видалимо.</p>
+  <p>Соловей працює повністю без облікового запису. Облікові записи не призначені для дітей молодше 13 років; якщо дитина створила обліковий запис, напишіть розробникові, і обліковий запис буде видалено.</p>
 
   <h2>Довідкові фото птахів</h2>
   <p>Фото птахів у застосунку надали учасники iNaturalist на умовах ліцензій CC0 та CC BY. Вони вбудовані в застосунок і не завантажуються з мережі; авторів указано в розділі «Автори фото».</p>
@@ -144,7 +158,7 @@
   <p>Якщо застосунок почне працювати з даними інакше, ця сторінка зміниться до виходу такої версії, а дата вгорі оновиться.</p>
 
   <h2>Контакт</h2>
-  <p>Розробник і відповідальний за дані: Назарій Климок. Запитання щодо приватності: <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a>.</p>
+  <p>Розробник і відповідальний за дані: Назарій Климок. Запитання щодо приватності: <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a>. Якщо застосунок працює не так, як ви чекали, загляньте на <a href="/solovey/support/">сторінку допомоги</a>.</p>
 </article>
 
 <hr>
@@ -153,12 +167,12 @@
   <header>
     <div class="brand">Solovéy</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 3 December 2026</p>
+    <p class="meta">Effective 26 December 2026</p>
     <nav><a href="#uk">Українська версія ↑</a></nav>
   </header>
 
   <div class="summary">
-    <p><strong>In short:</strong> Solovéy recognises birds on the phone itself and works fully without an account. Audio and photos never leave your phone. If you sign in (with Apple or Google), Solovéy’s server keeps a copy of your walks and collection, and in a shared collection (a “flock”) the other members see your name and your bird species. No ads, no analytics.</p>
+    <p><strong>In short:</strong> Solovéy recognises birds on the phone itself and works fully without an account. Audio and photos never leave your phone. If you sign in (with Apple or Google), Solovéy’s server keeps a copy of your walks and collection, and in a shared collection (a “flock”) the other members see your name and your bird species. No ads and no third-party analytics. A few usage numbers are sent only if you agree to it.</p>
   </div>
 
   <h2>What the app does not do</h2>
@@ -181,7 +195,7 @@
   <p>To turn coordinates into a name (“Stryiskyi Park, Lviv”) the app uses the phone’s geocoding service: Apple’s on iPhone, and Android’s geocoder (usually a Google service) on Android. That request is handled by Apple or Google under their own policies (<a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>); the developer of Solovéy does not receive it. Without location access the app works the same, just without the place name.</p>
 
   <h2>Account (optional)</h2>
-  <p>You can sign in with Apple or Google. Solovéy’s server then receives from Apple or Google your account identifier, your email address, and your name if you chose to share it. The email lets the same account be found when you sign in on another phone; we do not send you email. With Apple you can hide your real address (“Hide My Email”).</p>
+  <p>You can sign in with Apple or Google. Solovéy’s server then receives from Apple or Google your account identifier, your email address, and your name if you chose to share it. The email lets the same account be found when you sign in on another phone; the developer does not send you email. With Apple you can hide your real address (“Hide My Email”).</p>
   <p>You choose the name your flock sees, and you can change it.</p>
 
   <h2>Collection backup</h2>
@@ -202,10 +216,23 @@
   <p>Your flock does not see your walks, places, notes, audio or photos. When a new species appears in the shared collection, members get a notification with your name and the bird; the server keeps this news for 30 days. You can leave a flock at any time in Settings.</p>
 
   <h2>Notifications</h2>
-  <p>On iPhone, while you are in a flock with notifications on, the app gives the server your device’s notification token, and the server sends notifications through Apple Push Notification service. On Android, while you are in a flock with notifications on, the app gets a token from Firebase Cloud Messaging (Google’s push service) and gives it to the server. When the flock has a new bird, the server uses that service only to wake the phone: the signal carries no names and no birds. The app then fetches the news from our server and shows it on the phone, and also checks for news from time to time on its own in case a signal was lost. Google handles the token and the signal under its own <a href="https://policies.google.com/privacy">policy</a>. You can turn notifications off in the app or in the phone’s settings.</p>
+  <p>On iPhone, while you are in a flock with notifications on, the app gives the server your device’s notification token, and the server sends notifications through Apple Push Notification service. On Android, while you are in a flock with notifications on, the app gets a token from Firebase Cloud Messaging (Google’s push service) and gives it to the server. When the flock has a new bird, the server uses that service only to wake the phone: the signal carries no names and no birds. The app then fetches the news from the server and shows it on the phone, and also checks for news from time to time on its own in case a signal was lost. Google handles the token and the signal under its own <a href="https://policies.google.com/privacy">policy</a>. You can turn notifications off in the app or in the phone’s settings.</p>
+
+  <h2>A few usage numbers (only if you agree)</h2>
+  <p>From version 1.1 the app asks once whether it may count your walks. If you agree, the phone sends one small record to the developer’s server and updates it when something in it changes. The record holds:</p>
+  <ul>
+    <li>how many walks there were since the day you agreed, how many of them found a bird, how many birds the first one found, and whether there were walks before;</li>
+    <li>the weeks with a walk and the weeks the app was opened in (only week numbers, counted from the day you agreed);</li>
+    <li>how many cards were handed to other apps or saved;</li>
+    <li>the day you agreed, iPhone or Android, system and app versions, the app’s language, whether the microphone is allowed and whether you are in a flock;</li>
+    <li>on Android, the tag of the link the app was installed from (for example “instagram”), as reported by Google Play.</li>
+  </ul>
+  <p>The record is marked with a random number that the phone makes when you agree and uses for nothing else. It holds no name, email, account, places, bird names, notes, audio, photos, phone model or exact times. The server does not connect it to your account. The developer looks at these numbers to see whether the app is useful and which links bring people; they are not passed to anyone else.</p>
+  <p>The legal basis is your consent. If you say no, nothing is sent. You can change your mind at any time with the “Count my walks” switch in Settings. Switching it off deletes the record from the server (without internet, the next time you open the app online).</p>
+  <p>If you simply delete the app, the record stays on the server until 25 months have passed since its last update: without the number from your phone there is no way to tell which record is yours. To remove it at once, switch it off first.</p>
 
   <h2>Where your data lives</h2>
-  <p>Without an account everything stays on your device. Walks may be included in your device backup (iCloud, Google or a computer) if backups are on in your phone’s settings; your sign-in is never part of such a backup.</p>
+  <p>Without an account everything except the usage numbers (if you agreed to them) stays on your device. Walks may be included in your device backup (iCloud, Google or a computer) if backups are on in your phone’s settings; your sign-in is never part of such a backup.</p>
   <p>Solovéy’s server is run by the developer and hosted with DigitalOcean in the European Union. The app talks to it only over an encrypted connection (HTTPS). The server keeps short technical logs (which request, when, and whether it worked, without IP addresses) to spot failures.</p>
 
   <h2>Deleting your data</h2>
@@ -213,6 +240,7 @@
     <li><strong>Delete account</strong> in Settings: the server permanently deletes your account and the copy of your walks and collection, and you leave your flock. Sign in with Apple is revoked too. The collection on your phone stays.</li>
     <li><strong>Sign out</strong>: the server copy stays until you sign in again or delete the account; the phone keeps its collection.</li>
     <li>Without an account: delete a walk in the app, or delete the app.</li>
+    <li><strong>Usage numbers</strong>: switch off “Count my walks” in Settings and the record on the server is deleted.</li>
   </ul>
   <p>You can also write to <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a> to get a copy of your data, correct it or delete it.</p>
 
@@ -223,7 +251,7 @@
   <p>If you installed Solovéy through TestFlight, the App Store or Google Play, Apple or Google may send the developer crash reports, if you allowed this in your phone’s settings, and any feedback you choose to leave. That is done by the store, not by the app; see the privacy policies of <a href="https://www.apple.com/legal/privacy/">Apple</a> and <a href="https://policies.google.com/privacy">Google</a>.</p>
 
   <h2>Children</h2>
-  <p>Solovéy works fully without an account. Accounts are not meant for children under 13; if a child has created one, write to us and we will delete it.</p>
+  <p>Solovéy works fully without an account. Accounts are not meant for children under 13; if a child has created one, write to the developer and it will be deleted.</p>
 
   <h2>Reference bird photos</h2>
   <p>The bird photos in the app come from iNaturalist contributors under CC0 and CC BY licences. They are bundled with the app, not downloaded; authors are listed under “Photo credits”.</p>
@@ -232,7 +260,7 @@
   <p>If the app starts handling data differently, this page will change before that version ships and the date above will be updated.</p>
 
   <h2>Contact</h2>
-  <p>Developer and data controller: Nazarii Klymok. Privacy questions: <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a>.</p>
+  <p>Developer and data controller: Nazarii Klymok. Privacy questions: <a href="mailto:hello@nazarii.dev">hello@nazarii.dev</a>. If the app isn’t doing what you expect, see the <a href="/solovey/support/">help page</a>.</p>
 </article>
 
 </main>
