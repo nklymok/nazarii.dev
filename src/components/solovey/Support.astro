@@ -564,7 +564,8 @@ const groups: Group[] = [
     color: var(--muted);
   }
 
-  @media (min-width: 900px) {
+  /* Side by side only once “Something’s” fits next to the card. */
+  @media (min-width: 1020px) {
     .hero {
       grid-template-columns: minmax(0, 1fr) minmax(400px, 460px);
       align-items: center;
