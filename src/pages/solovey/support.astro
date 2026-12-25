@@ -1,0 +1,19 @@
+---
+// /solovey/support/: the page the App Store and Google Play listings name as support.
+// Every answer was checked against the apps' code (25 Dec 2026); change them together.
+import Solovey from "../../layouts/Solovey.astro";
+import Support from "../../components/solovey/Support.astro";
+---
+
+<Solovey
+  path="/solovey/support/"
+  title={{ uk: "Допомога · Соловей", en: "Help · Solovéy" }}
+  description={{
+    uk: "Соловей не чує птахів або назвав не того? Найчастіші причини, відповіді про колекцію, акаунт і зграю, та пошта людини, яка робить застосунок.",
+    en: "Solovéy hears no birds, or named the wrong one? The usual reasons, answers about the collection, account and flock, and the address of the person who makes the app.",
+  }}
+>
+  <main>
+    <Support />
+  </main>
+</Solovey>

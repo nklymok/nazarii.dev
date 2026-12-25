@@ -9,6 +9,7 @@ export function GET() {
     `<url><loc>${site}/uk/</loc>${alt}</url>`,
     `<url><loc>${site}/blog/</loc></url>`,
     `<url><loc>${site}/solovey/</loc></url>`,
+    `<url><loc>${site}/solovey/support/</loc></url>`,
     ...posts.map((p) => `<url><loc>${site}${p}</loc></url>`),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;

@@ -1,0 +1,803 @@
+---
+// The support page: who to write to, then the answers people most often need.
+// It serves iPhone and Android alike, so an answer names a platform only where the two differ.
+// Wording follows the apps: «ти», gender-neutral, «спів» and «звук» for birds, the app name not declined.
+import T from "./T.astro";
+import { contact } from "../../solovey";
+
+const mail = (subject: string) => `mailto:${contact}?subject=${encodeURIComponent(subject)}`;
+
+type QA = { id: string; q: { uk: string; en: string }; a: { uk: string; en: string } };
+type Group = { id: string; title: { uk: string; en: string }; lede: { uk: string; en: string }; items: QA[] };
+
+const groups: Group[] = [
+  {
+    id: "recognition",
+    title: { uk: "Розпізнавання", en: "Recognition" },
+    lede: { uk: "Чому птах не з’явився або з’явився не той.", en: "Why a bird didn’t show up, or the wrong one did." },
+    items: [
+      {
+        id: "no-birds",
+        q: { uk: "Птахи співають, а Соловей нікого не називає", en: "Birds are singing, but Solovéy names no one" },
+        a: {
+          uk: `<p>Найчастіше причина одна з цих:</p>
+<ul>
+<li><b>Замало часу.</b> Птах з’являється у списку, коли його виразний спів триває кілька секунд поспіль. Зазвичай на це йде до десяти секунд.</li>
+<li><b>Шум і відстань.</b> Вітер, дорога, розмова поруч або птах далеко у кронах. Підійди ближче, зупинись і потримай телефон у руці: з глибокої кишені чи сумки чути гірше.</li>
+<li><b>Час.</b> Найбільше співу на світанку навесні. Удень, у спеку та взимку птахи здебільшого мовчать або лише коротко перегукуються, і це не поломка.</li>
+<li><b>Ти за кордоном.</b> Соловей типово показує лише птахів України. У налаштуваннях вимкни «Лише птахи України».</li>
+<li><b>Мікрофон.</b> Без дозволу прогулянка не почнеться, а застосунок запропонує відкрити налаштування телефона. Перевір ще, чи мікрофон не закриває чохол.</li>
+</ul>`,
+          en: `<p>It is usually one of these:</p>
+<ul>
+<li><b>Not enough time.</b> A bird appears in the list once its clear song has lasted a few seconds in a row. That usually takes up to ten seconds.</li>
+<li><b>Noise and distance.</b> Wind, a road, people talking nearby, or a bird far up in the canopy. Step closer, stand still and hold the phone in your hand: it hears less from deep in a pocket or bag.</li>
+<li><b>The hour.</b> Birds sing most at dawn in spring. At midday, in the heat and in winter they are mostly silent or only call briefly. Nothing is broken.</li>
+<li><b>You are abroad.</b> By default Solovéy shows only the birds of Ukraine. Turn off “Only birds of Ukraine” in Settings.</li>
+<li><b>The microphone.</b> Without permission a walk won’t start, and the app offers to open the phone’s settings. Check too that a case isn’t covering the microphone.</li>
+</ul>`,
+        },
+      },
+      {
+        id: "wrong-bird",
+        q: { uk: "Соловей назвав не того птаха", en: "Solovéy named the wrong bird" },
+        a: {
+          uk: `<p>Так буває. Птахів розпізнає модель, і вона помиляється: плутає схожих птахів (східного й західного соловейка, сіру й чорну ворону, дятлів), а часом чує птаха у шумі.</p>
+<p>Відкрий прогулянку й прибери птаха: на iPhone натисни й потримай його рядок, на Android торкнись трьох крапок біля нього, а тоді вибери «Це не той птах». Він зникне з прогулянки й більше не рахуватиметься в колекції.</p>
+<p>Якщо помилка повторюється, <a href="#contact">напиши</a>, кого було чути й кого названо. Інакше я про це не дізнаюся: звук лишається у твоєму телефоні.</p>`,
+          en: `<p>It happens. Birds are recognised by a model, and it makes mistakes: it mixes up similar birds (thrush and common nightingale, hooded and carrion crow, woodpeckers) and sometimes hears a bird in plain noise.</p>
+<p>Open the walk and remove the bird: on iPhone press and hold its row, on Android tap the three dots next to it, then choose “Not this bird”. It leaves the walk and no longer counts in your collection.</p>
+<p>If the same mistake keeps coming back, <a href="#contact">write</a> and say who was singing and who was named. I’d never find out otherwise: the sound stays on your phone.</p>`,
+        },
+      },
+      {
+        id: "possible",
+        q: { uk: "Що означає «Можливо»?", en: "What does “Possible” mean?" },
+        a: {
+          uk: `<p>У птаха в прогулянці є одна з трьох позначок:</p>
+<ul>
+<li><b>Почуто.</b> Спів був виразний і тривав досить довго або повторився. Такий птах потрапляє до колекції.</li>
+<li><b>Побачено.</b> Птаха ще й сфотографовано під час прогулянки.</li>
+<li><b>Можливо.</b> Соловей щось почув, але не впевнений. Такі птахи не потрапляють до колекції, на картки й у спільну колекцію, доки ти їх не підтвердиш.</li>
+</ul>
+<p>Біля кожного «можливого» птаха є кнопки «Підтвердити» та «Прибрати». Якщо звук прогулянок зберігається, натисни ▶ і послухай той самий момент, перш ніж вирішувати.</p>`,
+          en: `<p>Each bird on a walk carries one of three marks:</p>
+<ul>
+<li><b>Heard.</b> The song was clear and lasted long enough, or came back. The bird joins your collection.</li>
+<li><b>Seen.</b> The bird was also photographed during the walk.</li>
+<li><b>Possible.</b> Solovéy heard something but isn’t sure. These birds stay out of your collection, your cards and the shared collection until you confirm them.</li>
+</ul>
+<p>Every “possible” bird has Confirm and Remove buttons. If walk audio is kept, tap ▶ and listen to that very moment before you decide.</p>`,
+        },
+      },
+      {
+        id: "not-counted",
+        q: { uk: "Я добре чую птаха, а він лишився в «Можливо»", en: "I can hear the bird clearly, but it stayed “Possible”" },
+        a: {
+          uk: `<p>Соловей обережний навмисно, щоб у колекцію не потрапляли випадкові птахи:</p>
+<ul>
+<li>короткий поодинокий звук не рахується, поки птах не заспіває довше або вдруге;</li>
+<li>рідкісний для України вид має прозвучати щонайменше двічі за прогулянку;</li>
+<li>якщо на тій самій прогулянці чути звичайного птаха і його набагато рідкіснішого двійника, рідкісний лишається в «Можливо».</li>
+</ul>
+<p>Якщо ти знаєш, що це саме той птах, натисни «Підтвердити». Останнє слово за тобою.</p>`,
+          en: `<p>Solovéy is careful on purpose, so that chance birds don’t end up in your collection:</p>
+<ul>
+<li>one short sound doesn’t count until the bird sings longer or a second time;</li>
+<li>a species that is rare in Ukraine has to be heard at least twice on the walk;</li>
+<li>when a common bird and its far rarer look-alike are both heard on the same walk, the rare one stays “Possible”.</li>
+</ul>
+<p>If you know it really was that bird, tap Confirm. The last word is yours.</p>`,
+        },
+      },
+      {
+        id: "seen",
+        q: { uk: "Фото є, а позначки «Побачено» немає", en: "I added a photo, but the bird isn’t marked “Seen”" },
+        a: {
+          uk: `<p>«Побачено» з’являється, коли збігаються три речі:</p>
+<ul>
+<li>фото зроблено під час тієї самої прогулянки;</li>
+<li>на екрані «Хто на фото?» цього птаха позначено;</li>
+<li>фото зроблено близько до моменту, коли птаха було чути: не раніше ніж за три хвилини до першого разу й не пізніше ніж за десять хвилин після останнього.</li>
+</ul>
+<p>Фото з галереї теж рахується, якщо його знято в цей самий час. Знімок з іншого дня просто прикрасить прогулянку. Окремої кнопки «я це бачу» немає навмисно: позначку дає лише фото.</p>`,
+          en: `<p>“Seen” appears when three things line up:</p>
+<ul>
+<li>the photo was taken during that same walk;</li>
+<li>the bird was picked on the “Who’s in this photo?” screen;</li>
+<li>the photo was taken close to when the bird was heard: no earlier than three minutes before the first time and no later than ten minutes after the last.</li>
+</ul>
+<p>A photo from your library counts too, if it was taken at that time. A picture from another day simply decorates the walk. There is no “I saw it” button, on purpose: only a photo earns the mark.</p>`,
+        },
+      },
+      {
+        id: "which-birds",
+        q: { uk: "Яких птахів знає Соловей?", en: "Which birds does Solovéy know?" },
+        a: {
+          uk: `<p>Типово понад 450 видів із переліку птахів України, з українськими назвами. Для подорожей вимкни в налаштуваннях «Лише птахи України»: тоді Соловей називатиме й інших птахів світу, але вже англійською або латиною.</p>
+<p>Розпізнає птахів модель Perch від Google. Вона працює в самому телефоні, тому інтернет для цього не потрібен.</p>`,
+          en: `<p>By default, more than 450 species from the list of birds of Ukraine. For travel, turn off “Only birds of Ukraine” in Settings: Solovéy will then name other birds of the world too.</p>
+<p>The recognising is done by Google’s Perch model. It runs on the phone itself, which is why no internet is needed.</p>`,
+        },
+      },
+    ],
+  },
+  {
+    id: "walk",
+    title: { uk: "Прогулянка", en: "The walk" },
+    lede: { uk: "Екран, дзвінки, місце й пам’ять телефона.", en: "The screen, calls, places and the phone’s storage." },
+    items: [
+      {
+        id: "locked",
+        q: { uk: "Чи слухає Соловей, коли екран заблоковано?", en: "Does Solovéy listen with the screen locked?" },
+        a: {
+          uk: `<p>Так. Почни прогулянку, заблокуй телефон і йди. На iPhone прогулянку видно на екрані блокування, на Android у сповіщенні: скільки видів і кого почуто останнім.</p>
+<p>Слухання триває, доки ти не завершиш прогулянку. Якщо закрити застосунок змахуванням зі списку відкритих, воно зупиниться.</p>`,
+          en: `<p>Yes. Start a walk, lock the phone and go. On iPhone the walk shows on the lock screen, on Android in a notification: how many species, and who was heard last.</p>
+<p>Listening goes on until you end the walk. If you swipe the app away from the list of open apps, it stops.</p>`,
+        },
+      },
+      {
+        id: "music-calls",
+        q: { uk: "Музика зупинилась, щойно почалася прогулянка", en: "My music stopped when the walk started" },
+        a: {
+          uk: `<p>На iPhone так і задумано: на час прогулянки Соловей бере мікрофон лише собі, щоб чути птахів, а не пісню.</p>
+<p>Під час телефонної розмови слухання на iPhone стає на паузу й само відновлюється після неї. Якщо список довго не оновлюється, відкрий застосунок. Поки відкрито камеру, iPhone теж не слухає.</p>`,
+          en: `<p>On iPhone that is by design: for the length of a walk Solovéy takes the microphone for itself, to hear the birds and not the song.</p>
+<p>During a phone call, listening on iPhone pauses and picks up again by itself afterwards. If the list hasn’t changed for a while, open the app. While the camera is open, the iPhone doesn’t listen either.</p>`,
+        },
+      },
+      {
+        id: "missing-walk",
+        q: { uk: "Прогулянка не з’явилась у журналі", en: "My walk didn’t appear in the journal" },
+        a: {
+          uk: `<p>Прогулянка, коротша за двадцять секунд, без птахів, фото й нотатки не зберігається, щоб не засмічувати журнал. Усі інші з’являються там одразу після завершення.</p>`,
+          en: `<p>A walk shorter than twenty seconds with no birds, photos or note isn’t kept, so the journal stays tidy. Every other walk appears there as soon as you end it.</p>`,
+        },
+      },
+      {
+        id: "place",
+        q: { uk: "Замість назви місця написано «Місце невідоме»", en: "The walk says “Location unavailable” instead of a place" },
+        a: {
+          uk: `<p>Назва місця з’являється, якщо застосунку дозволено доступ до геопозиції і в момент початку прогулянки є зв’язок: саму назву («Стрийський парк, Львів») підказує служба телефона через інтернет.</p>
+<p>Без дозволу чи без зв’язку прогулянка працює так само, лише без підпису. Соловей не записує маршрут.</p>`,
+          en: `<p>A place name appears when the app may use your location and there is a connection as the walk starts: the name itself (“Stryiskyi Park, Lviv”) comes from the phone’s own service over the internet.</p>
+<p>Without permission or signal the walk works the same, only without the label. Solovéy doesn’t record your route.</p>`,
+        },
+      },
+      {
+        id: "storage",
+        q: { uk: "Скільки місця й заряду це забирає?", en: "How much storage and battery does it take?" },
+        a: {
+          uk: `<p>Сам застосунок великий, приблизно пів гігабайта або трохи більше: модель розпізнавання лежить усередині, і саме тому він працює без інтернету.</p>
+<p>Звук прогулянки займає близько 30 МБ за годину й лишається тільки в телефоні. Щоб не зберігати його, вимкни в налаштуваннях «Зберігати звук прогулянок»; тоді птахів не можна буде переслухати. Видалення прогулянки стирає і її звук та фото.</p>
+<p>Телефон слухає й розпізнає безперервно, тож довга прогулянка помітно витрачає заряд. На кілька годин у лісі варто взяти павербанк.</p>`,
+          en: `<p>The app itself is large, about half a gigabyte or a little more: the recognition model sits inside it, and that is exactly why it works offline.</p>
+<p>The sound of a walk takes about 30 MB an hour and stays only on the phone. To stop keeping it, turn off “Keep walk audio” in Settings; you then can’t replay birds. Deleting a walk also erases its sound and photos.</p>
+<p>The phone listens and recognises without a break, so a long walk uses a noticeable share of the battery. For a few hours in the forest, a power bank is worth taking.</p>`,
+        },
+      },
+    ],
+  },
+  {
+    id: "collection",
+    title: { uk: "Колекція й акаунт", en: "Collection and account" },
+    lede: { uk: "Як не втратити птахів і як усе видалити.", en: "How to keep your birds, and how to delete everything." },
+    items: [
+      {
+        id: "account",
+        q: { uk: "Чи потрібен акаунт?", en: "Do I need an account?" },
+        a: {
+          uk: `<p>Ні. Без входу Соловей працює так само, а колекція живе лише в цьому телефоні.</p>
+<p>Вхід (з Apple або через Google на iPhone, через Google на Android) потрібен для двох речей: щоб копія колекції пережила втрату телефона й щоб збирати птахів разом у зграї. У копії лежать види, дати, прогулянки з назвою місця й нотаткою. Звук, фото й координати в неї не потрапляють.</p>`,
+          en: `<p>No. Solovéy works the same without signing in, and your collection lives only on this phone.</p>
+<p>Signing in (with Apple or Google on iPhone, with Google on Android) is for two things: so a copy of your collection survives losing the phone, and so you can collect birds together in a flock. The copy holds species, dates, and walks with their place name and note. Sound, photos and coordinates are never part of it.</p>`,
+        },
+      },
+      {
+        id: "new-phone",
+        q: { uk: "Новий телефон: як повернути колекцію?", en: "New phone: how do I get my collection back?" },
+        a: {
+          uk: `<p>Якщо на старому телефоні було виконано вхід, установи Соловей на новому й увійди тим самим способом. Прогулянки й колекція повернуться самі. Звук і фото лишаються на старому телефоні: у копію вони не потрапляють.</p>
+<p>Колекція не повернулась? Спробуй іншу кнопку входу. Apple і Google ведуть до одного акаунта лише тоді, коли в них та сама адреса пошти; якщо в Apple пошту приховано, це два різні акаунти.</p>
+<p>Якщо входу не було, колекція існує тільки на старому телефоні. Увійди на ньому, зачекай, поки в налаштуваннях під «Копія колекції» з’явиться «Збережено…», і тоді переходь на новий.</p>`,
+          en: `<p>If you were signed in on the old phone, install Solovéy on the new one and sign in the same way. Your walks and collection come back by themselves. Sound and photos stay on the old phone: they are not part of the copy.</p>
+<p>Nothing came back? Try the other sign-in button. Apple and Google lead to one account only when both carry the same email address; with Apple’s Hide My Email they are two separate accounts.</p>
+<p>If you never signed in, the collection exists only on the old phone. Sign in there, wait until “Collection backup” in Settings says “Saved…”, and then move to the new one.</p>`,
+        },
+      },
+      {
+        id: "delete-walk",
+        q: { uk: "Як видалити прогулянку або птаха?", en: "How do I delete a walk or a bird?" },
+        a: {
+          uk: `<p>Відкрий прогулянку в журналі й натисни «Видалити прогулянку». Її птахи, фото та звук зникнуть назавжди, а якщо ти в акаунті, то й з копії та з інших твоїх телефонів.</p>
+<p>Щоб прибрати лише одного птаха, дивись <a href="#wrong-bird">«Соловей назвав не того птаха»</a>.</p>`,
+          en: `<p>Open the walk in the journal and tap “Delete walk”. Its birds, photos and sound are gone for good and, if you are signed in, from the copy and your other phones as well.</p>
+<p>To remove a single bird, see <a href="#wrong-bird">“Solovéy named the wrong bird”</a>.</p>`,
+        },
+      },
+      {
+        id: "delete-account",
+        q: { uk: "Як видалити акаунт і свої дані?", en: "How do I delete my account and my data?" },
+        a: {
+          uk: `<p>У застосунку: вкладка «Прогулянка» → шестерня (після входу на її місці твій кружечок) → розділ «Акаунт» → «Видалити акаунт».</p>
+<p>Копію колекції на сервері буде видалено назавжди, і ти вийдеш зі зграї. Колекція в телефоні лишиться, а Соловей працюватиме, як і раніше. Щоб стерти і її, видали прогулянки або сам застосунок.</p>
+<p>Не виходить або телефона вже немає? <a href="#contact">Напиши</a> з адреси свого акаунта, і я видалю його вручну.</p>`,
+          en: `<p>In the app: the Walk tab → the gear (once you are signed in, your own circle takes its place) → Account → “Delete account”.</p>
+<p>The server copy of your collection is deleted for good and you leave your flock. The collection on the phone stays, and Solovéy keeps working as before. To erase that too, delete the walks or the app itself.</p>
+<p>Can’t do it, or the phone is gone? <a href="#contact">Write</a> from your account’s address and I’ll delete it by hand.</p>`,
+        },
+      },
+    ],
+  },
+  {
+    id: "flock",
+    title: { uk: "Зграя", en: "The flock" },
+    lede: { uk: "Спільна колекція для двох і до шести людей.", en: "A shared collection for two, and up to six people." },
+    items: [
+      {
+        id: "invite",
+        q: { uk: "Як зібрати спільну колекцію?", en: "How do we start a shared collection?" },
+        a: {
+          uk: `<p>Відкрий «Колекція» → «Наша» й натисни «Запросити». Соловей створить посилання та код із шести символів; надішли їх тому, з ким хочеш збирати птахів. Запрошення діє 24 години й лише для однієї людини.</p>
+<p>Щоб прийняти запрошення, відкрий посилання або натисни в «Нашій» «У мене є код». Обом потрібен вхід в акаунт. У зграї може бути до шести людей, запросити може будь-хто з неї.</p>`,
+          en: `<p>Open Collection → Ours and tap Invite. Solovéy makes a link and a six-character code; send them to whoever you want to collect birds with. An invitation works for 24 hours and for one person only.</p>
+<p>To accept one, open the link or tap “I have a code” in Ours. Both of you need to be signed in. A flock holds up to six people, and anyone in it can invite.</p>`,
+        },
+      },
+      {
+        id: "code",
+        q: { uk: "Код запрошення не спрацював", en: "The invite code didn’t work" },
+        a: {
+          uk: `<ul>
+<li><b>«Такого коду немає».</b> Перевір символи; регістр, пробіли й дефіси не мають значення.</li>
+<li><b>«Цей код уже не діє»</b> або <b>«Цим кодом уже скористалися».</b> Код живе 24 години й пускає одну людину. Попроси новий.</li>
+<li><b>«У зграї вже шестеро».</b> Вільних місць немає.</li>
+<li><b>«Спершу вийди зі своєї зграї».</b> Людина може бути лише в одній зграї.</li>
+<li><b>«Немає зв’язку».</b> Для зграї потрібен інтернет. Спробуй пізніше.</li>
+</ul>`,
+          en: `<ul>
+<li><b>“No such code.”</b> Check the characters; case, spaces and dashes don’t matter.</li>
+<li><b>“This code has expired”</b> or <b>“This code was already used.”</b> A code lives for 24 hours and admits one person. Ask for a new one.</li>
+<li><b>“This flock already has six people.”</b> There is no room left.</li>
+<li><b>“Leave your flock first.”</b> A person can be in one flock only.</li>
+<li><b>“No connection.”</b> The flock needs the internet. Try again later.</li>
+</ul>`,
+        },
+      },
+      {
+        id: "notifications",
+        q: { uk: "Не приходять сповіщення про нових птахів", en: "I get no notifications about new birds" },
+        a: {
+          uk: `<p>Сповіщення надходить, коли хтось зі зграї знаходить вид, якого ще не було ні в кого з вас: одне за прогулянку, після того як телефон цієї людини опиниться в мережі. Птахи, які у спільній колекції вже є, сповіщень не дають.</p>
+<p>Перевір, чи на екрані «Наша зграя» ввімкнено «Нові птахи» і чи в налаштуваннях телефона застосунку дозволено сповіщення.</p>`,
+          en: `<p>A notification comes when someone in the flock finds a species none of you had yet: one per walk, once that person’s phone is back online. Birds the shared collection already has bring no notification.</p>
+<p>Check that “New birds” is on in the “Our flock” screen, and that the phone’s settings allow notifications from Solovéy.</p>`,
+        },
+      },
+      {
+        id: "what-flock-sees",
+        q: { uk: "Що бачить зграя?", en: "What does my flock see?" },
+        a: {
+          uk: `<p>Твоє ім’я, які види є у твоїй колекції, коли кожен знайдено вперше і чи його почуто, чи побачено. Більше нічого: прогулянки, місця, нотатки, звук і фото лишаються тільки в тебе. Чату немає.</p>
+<p>Ім’я можна змінити будь-коли: у налаштуваннях або на екрані «Наша зграя». Там само є «Вийти зі зграї»; твої птахи лишаться з тобою, а повернутися можна за новим кодом.</p>`,
+          en: `<p>Your name, which species are in your collection, when each was first found, and whether it was heard or seen. Nothing else: walks, places, notes, sound and photos stay only with you. There is no chat.</p>
+<p>You can change your name at any time, in Settings or on the “Our flock” screen. “Leave the flock” is there as well; your birds stay with you, and you can come back with a new code.</p>`,
+        },
+      },
+    ],
+  },
+  {
+    id: "other",
+    title: { uk: "Інше", en: "Everything else" },
+    lede: { uk: "Мова, телефони, інтернет.", en: "Language, phones, the internet." },
+    items: [
+      {
+        id: "language",
+        q: { uk: "Як змінити мову?", en: "How do I change the language?" },
+        a: {
+          uk: `<p>У налаштуваннях застосунку, розділ «Мова»: українська або англійська. Типово Соловей говорить українською, якщо першою мовою телефона не обрано англійську.</p>`,
+          en: `<p>In the app’s Settings, under Language: Ukrainian or English. Solovéy starts in Ukrainian unless English is the phone’s first language.</p>`,
+        },
+      },
+      {
+        id: "devices",
+        q: { uk: "На яких телефонах працює Соловей?", en: "Which phones does Solovéy run on?" },
+        a: {
+          uk: `<p>На iPhone з iOS 18 або новішою та на телефонах з Android 11 або новішим. Окремої версії для планшетів немає.</p>`,
+          en: `<p>On iPhone with iOS 18 or later, and on phones with Android 11 or later. There is no separate tablet version.</p>`,
+        },
+      },
+      {
+        id: "internet",
+        q: { uk: "Для чого потрібен інтернет?", en: "What does Solovéy use the internet for?" },
+        a: {
+          uk: `<p>Для розпізнавання він не потрібен зовсім: звук обробляється в телефоні й нікуди не надсилається. Інтернет потрібен лише для входу в акаунт, копії колекції, зграї й назви місця прогулянки, а від версії 1.1 ще й для кількох чисел про користування, якщо ти на них погодишся. Докладно про дані написано в <a href="/solovey/privacy/">політиці приватності</a>.</p>`,
+          en: `<p>For recognition, not at all: sound is processed on the phone and sent nowhere. The internet is needed only for signing in, the collection backup, the flock and the walk’s place name, and from version 1.1 also for a few usage numbers if you say yes to them. The details about data are in the <a href="/solovey/privacy/">privacy policy</a>.</p>`,
+        },
+      },
+    ],
+  },
+];
+---
+
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="kicker"><T uk="Допомога" en="Help" /></p>
+    <h1><T uk="Щось не так?" en="Something’s off?" /></h1>
+    <p class="hero-sub">
+      <T
+        uk="Спершу глянь нижче: можливо, відповідь уже там. Якщо ні, напиши мені. Я Назарій, роблю Соловей без команди, тож лист прийде просто до мене."
+        en="Have a look below first: the answer may already be there. If not, write to me. I’m Nazarii, I make Solovéy on my own, so your letter comes straight to me."
+      />
+    </p>
+    <nav class="jump" aria-label="Розділи · Sections">
+      {groups.map((g) => <a href={`#${g.id}`}><T uk={g.title.uk} en={g.title.en} /></a>)}
+    </nav>
+  </div>
+
+  <div class="contact" id="contact">
+    <span class="ring contact-bird"><img src="/solovey/birds/sylvia-atricapilla.webp" alt="" width="500" height="333" /></span>
+    <p class="contact-label"><T uk="Написати" en="Write to" /></p>
+    <p class="contact-mail">
+      <a class="l-uk" lang="uk" href={mail("Соловей: потрібна допомога")}>{contact}</a>
+      <a class="l-en" lang="en" href={mail("Solovéy: I need help")}>{contact}</a>
+    </p>
+    <p class="contact-note">
+      <T uk="Можна українською або англійською. Щоб розібратися швидше, додай:" en="In Ukrainian or English. To get to the bottom of it sooner, add:" />
+    </p>
+    <ul class="contact-list">
+      <li><T uk="модель телефона й версію iOS чи Android;" en="your phone model and its iOS or Android version;" /></li>
+      <li><T uk="версію застосунку: вона внизу налаштувань;" en="the app version: it is at the bottom of Settings;" /></li>
+      <li><T uk="що було зроблено, чого ти чекаєш і що сталося натомість;" en="what you did, what you expected and what happened instead;" /></li>
+      <li><T uk="знімок екрана, якщо є." en="a screenshot, if you have one." /></li>
+    </ul>
+    <p class="contact-fine">
+      <T
+        uk="Мені твоїх птахів не чути: звук прогулянок лишається в телефоні. Тож опиши словами, кого було чути."
+        en="I can’t hear your birds: the sound of your walks stays on your phone. So tell me in words who was singing."
+      />
+    </p>
+  </div>
+</section>
+
+{
+  groups.map((g) => (
+    <section class="wrap group" id={g.id}>
+      <header class="group-head">
+        <h2><T uk={g.title.uk} en={g.title.en} /></h2>
+        <p class="group-lede"><T uk={g.lede.uk} en={g.lede.en} /></p>
+      </header>
+      <div class="qs">
+        {g.items.map((it) => (
+          <details id={it.id}>
+            <summary>
+              <span class="q"><T uk={it.q.uk} en={it.q.en} /></span>
+              <span class="chev" aria-hidden="true" />
+            </summary>
+            <div class="a"><T html uk={it.a.uk} en={it.a.en} /></div>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))
+}
+
+<section class="wrap out">
+  <div class="out-bird" aria-hidden="true"></div>
+  <h2>
+    <T uk="Не знайшлося відповіді?" en="Didn’t find your answer?" />
+    <span class="out-soft"><T uk="Напиши мені, спробую допомогти." en="Write to me and I’ll try to help." /></span>
+  </h2>
+  <p class="out-mail">
+    <a class="l-uk" lang="uk" href={mail("Соловей: потрібна допомога")}>{contact}</a>
+    <a class="l-en" lang="en" href={mail("Solovéy: I need help")}>{contact}</a>
+  </p>
+  <p class="lede">
+    <T uk="Ідеї та добрі слова теж можна 💚" en="Ideas and kind words are allowed too 💚" />
+  </p>
+</section>
+
+<footer class="wrap"><div class="foot">
+  <p class="foot-links">
+    <a href="/solovey/"><T uk="Про застосунок" en="About the app" /></a>
+    <a href="/solovey/privacy/"><T uk="Політика приватності" en="Privacy policy" /></a>
+    <a href={`mailto:${contact}`}>{contact}</a>
+  </p>
+  <p class="foot-credit">
+    <T
+      html
+      uk={`Фото кропив’янки чорноголової: учасник <a href="https://www.inaturalist.org/">iNaturalist</a>, CC0.`}
+      en={`Blackcap photo: an <a href="https://www.inaturalist.org/">iNaturalist</a> contributor, CC0.`}
+    />
+  </p>
+</div></footer>
+
+<script is:inline>
+  // A link to one answer (…/support/#seen, or a link between answers) opens it.
+  (() => {
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id && document.getElementById(id);
+      if (el && el.tagName === "DETAILS") el.open = true;
+    };
+    open();
+    addEventListener("hashchange", open);
+  })();
+</script>
+
+<style>
+  section {
+    position: relative;
+  }
+  .lede {
+    margin: 14px 0 0;
+    max-width: 30em;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+
+  /* ── First screen: the promise and the address ────────────── */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 76px;
+    padding-top: 30px;
+    padding-bottom: 64px;
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: clamp(54px, 15.5vw, 76px);
+    line-height: 0.98;
+  }
+  .hero-sub {
+    margin: 20px 0 0;
+    max-width: 26em;
+    font-size: clamp(18px, 4.8vw, 21px);
+    line-height: 1.4;
+    color: var(--soft);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .jump a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 209, 154, 0.28);
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .jump a:hover {
+    background: rgba(201, 209, 154, 0.1);
+    border-color: rgba(201, 209, 154, 0.5);
+  }
+
+  .contact {
+    position: relative;
+    padding: 22px 18px 20px;
+    border-radius: 26px;
+    border: 1px solid rgba(201, 209, 154, 0.22);
+    background: linear-gradient(180deg, rgba(14, 21, 15, 0.92), rgba(7, 12, 9, 0.92));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    scroll-margin-top: 80px;
+  }
+  .contact-bird {
+    position: absolute;
+    right: 16px;
+    top: -52px;
+    width: 96px;
+    aspect-ratio: 1;
+  }
+  .contact-bird img {
+    object-position: 62% 40%;
+  }
+  .contact p {
+    margin: 0;
+  }
+  .contact-label {
+    padding-right: 110px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-mail {
+    margin-top: 10px !important;
+    font-family: var(--f-display);
+    font-size: clamp(30px, 8.6vw, 40px);
+    line-height: 1.1;
+  }
+  .contact-mail a,
+  .out-mail a {
+    color: var(--gold);
+    text-decoration-color: rgba(240, 213, 122, 0.4);
+    text-underline-offset: 0.16em;
+  }
+  .contact-mail a:hover,
+  .out-mail a:hover {
+    color: #fff;
+  }
+  .contact-note {
+    margin-top: 16px !important;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .contact-list {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15.5px;
+    color: var(--soft);
+  }
+  .contact-list li {
+    position: relative;
+    padding: 4px 0 4px 20px;
+  }
+  .contact-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    font-size: 11px;
+    color: var(--gold);
+  }
+  .contact-fine {
+    margin-top: 16px !important;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(400px, 460px);
+      align-items: center;
+      column-gap: 72px;
+      padding-top: 72px;
+      padding-bottom: 110px;
+    }
+    h1 {
+      font-size: clamp(88px, 8.6vw, 124px);
+    }
+    .hero-sub {
+      margin-top: 26px;
+      font-size: 23px;
+    }
+    .jump {
+      margin-top: 30px;
+    }
+    .contact {
+      padding: 30px 28px 26px;
+    }
+    .contact-bird {
+      top: -70px;
+      right: -22px;
+      width: 136px;
+    }
+    .contact-mail {
+      font-size: 40px;
+    }
+  }
+
+  /* ── Answers ──────────────────────────────────────────────── */
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 56px;
+    scroll-margin-top: 16px;
+  }
+  .group h2 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+  .group-lede {
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .qs {
+    border-top: 1px solid var(--rule);
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 12px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .q {
+    font-family: var(--f-display);
+    font-size: 24px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  summary:hover .q {
+    color: #fff;
+  }
+  .chev {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 213, 122, 0.45);
+    background:
+      linear-gradient(var(--gold), var(--gold)) center / 11px 1.5px no-repeat,
+      linear-gradient(var(--gold), var(--gold)) center / 1.5px 11px no-repeat;
+    transition: transform 0.2s, background-size 0.2s;
+  }
+  details[open] .chev {
+    background-size: 11px 1.5px, 1.5px 0;
+    transform: rotate(180deg);
+  }
+  details[open] summary .q {
+    color: var(--gold);
+  }
+  .a {
+    max-width: 40em;
+    padding: 0 0 22px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: rgba(245, 242, 233, 0.84);
+  }
+  .a :global(p) {
+    margin: 0 0 12px;
+  }
+  .a :global(ul) {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .a :global(li) {
+    position: relative;
+    padding: 4px 0 4px 20px;
+  }
+  .a :global(li)::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 15px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--glow);
+    box-shadow: 0 0 0 1px rgba(201, 209, 154, 0.5);
+  }
+  .a :global(b) {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .a :global(p:last-child),
+  .a :global(ul:last-child) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 900px) {
+    .group {
+      grid-template-columns: 300px minmax(0, 1fr);
+      column-gap: 72px;
+      padding-bottom: 96px;
+    }
+    .group-head {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+    }
+    .group h2 {
+      font-size: 52px;
+    }
+    .q {
+      font-size: 27px;
+    }
+    summary {
+      padding: 20px 0;
+    }
+    .a {
+      font-size: 17px;
+    }
+  }
+
+  /* ── The address again, at sunrise ────────────────────────── */
+  .out {
+    padding-top: 24px;
+    padding-bottom: 64px;
+  }
+  .out-bird {
+    width: 96px;
+    aspect-ratio: 868 / 993;
+    margin-bottom: 18px;
+    background: var(--gold);
+    -webkit-mask: url("/solovey/bird-line.webp") center / contain no-repeat;
+    mask: url("/solovey/bird-line.webp") center / contain no-repeat;
+    opacity: 0.9;
+  }
+  .out h2 {
+    font-size: clamp(40px, 11vw, 72px);
+    text-wrap: initial;
+  }
+  .out-soft {
+    display: block;
+    text-wrap: balance;
+    color: var(--gold);
+  }
+  .out-mail {
+    margin: 22px 0 0;
+    font-family: var(--f-display);
+    font-size: clamp(30px, 8.6vw, 44px);
+    line-height: 1.1;
+  }
+  .out .lede {
+    margin-top: 12px;
+    color: var(--text);
+    opacity: 0.86;
+  }
+  @media (min-width: 900px) {
+    .out {
+      padding-top: 40px;
+      padding-bottom: 110px;
+    }
+    .out h2 {
+      max-width: 780px;
+    }
+    .out-bird {
+      position: absolute;
+      right: 32px;
+      top: -20px;
+      width: 230px;
+      margin: 0;
+    }
+  }
+
+  .foot {
+    padding-top: 22px;
+    padding-bottom: 40px;
+    border-top: 1px solid rgba(245, 242, 233, 0.2);
+    font-size: 14px;
+    color: rgba(245, 242, 233, 0.72);
+  }
+  .foot p {
+    margin: 0 0 10px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    font-size: 15px;
+  }
+  .foot-credit {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .foot :global(a) {
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chev {
+      transition: none;
+    }
+  }
+</style>
