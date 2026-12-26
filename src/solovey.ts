@@ -4,9 +4,7 @@
 export const stores = {
   // Today only closed-test testers can install it; the link stays the same when it goes public.
   android: "https://play.google.com/store/apps/details?id=dev.nazarii.solovey",
-  // TestFlight public beta for now. When the App Store listing is live, switch to
-  // "https://apps.apple.com/app/id6842638947" and set `iphoneBeta` to false.
-  iphone: "https://testflight.apple.com/join/g1dNrnNs",
+  iphone: "https://apps.apple.com/app/id6842638947",
 };
 
 // The number after `pt=` in any campaign link made in App Store Connect → Analytics →
@@ -23,8 +21,7 @@ export function storesFor(from: string) {
   const android = new URL(stores.android);
   android.searchParams.set("referrer", `utm_source=${from}`);
   const iphone = new URL(stores.iphone);
-  // TestFlight has no such thing, so this waits for the App Store address above.
-  if (iphone.hostname === "apps.apple.com" && appleProvider) {
+  if (appleProvider) {
     iphone.searchParams.set("pt", appleProvider);
     iphone.searchParams.set("ct", from);
     iphone.searchParams.set("mt", "8");
@@ -33,7 +30,7 @@ export function storesFor(from: string) {
 }
 
 // The iPhone button says «Бета для iPhone» / "iPhone beta" while this is true.
-export const iphoneBeta = true;
+export const iphoneBeta = false;
 
 // Shows one quiet line under the store buttons: Android installs are by invitation for now.
 export const androidClosedTest = true;
