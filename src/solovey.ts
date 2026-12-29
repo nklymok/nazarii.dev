@@ -10,7 +10,7 @@ export const stores = {
 // The number after `pt=` in any campaign link made in App Store Connect → Analytics →
 // Campaigns (Apple offers those only once the app has some data). Apple counts downloads
 // per link only when it's there; Google Play needs nothing like it.
-export const appleProvider = "";
+export const appleProvider = "129918842";
 
 // A link's tag, `?from=instagram`: the same rule as on the server and in the Android app.
 const tag = /^[a-z0-9_-]{1,32}$/;
