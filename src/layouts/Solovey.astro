@@ -57,6 +57,9 @@ const site = "https://nazarii.dev";
         const root = document.documentElement;
         root.lang = lang;
         root.dataset.lang = lang;
+        // An iPhone gets the App Store button alone, at the top of the landing page (Landing.astro).
+        // An iPad calls itself a Mac, so it keeps both buttons, as computers do.
+        if (/iPhone|iPod/.test(navigator.userAgent)) root.dataset.iphone = "";
         // The join page decides before first paint whether it shows an invite, so nothing jumps.
         // Codes are typed by people: case, spaces and dashes don't matter (as on the server).
         if (join) {

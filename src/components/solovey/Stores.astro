@@ -24,7 +24,10 @@ const stores = storesFor(from);
         </>
       ) : (
         <>
-          <span class="store-for"><T uk="Для iPhone" en="For iPhone" /></span>
+          <span class="store-for">
+            <span class="for-phone"><T uk="Для iPhone" en="For iPhone" /></span>
+            <span class="for-get"><T uk="Завантажити в" en="Download on the" /></span>
+          </span>
           <span class="store-name">App Store</span>
         </>
       )
@@ -86,6 +89,10 @@ const stores = storesFor(from);
   .store-for {
     font-size: 13px;
     color: #4c5a2c;
+  }
+  /* The words for a button that stands alone; the landing page turns them on for iPhones. */
+  .for-get {
+    display: none;
   }
   .store-name {
     font-size: 21px;
